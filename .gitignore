@@ -7,8 +7,14 @@ build/
 !*/src/test/**/build.gradle.kts
 !*/src/test/**/build.gradle
 
-# Local configuration
+# Local configuration & secrets
 local.properties
+google-services.json
+app/google-services.json
+client_secret*.json
+*.jks
+*.keystore
+keystore.properties
 # *.properties (allow gradle.properties)
 
 # IDE
@@ -36,7 +42,7 @@ Thumbs.db
 *.orig
 *.pyc
 
-# Generated
+# Generated & KSP
 *.generated.java
 *.generated.kt
 apt_generated/
@@ -47,9 +53,11 @@ databinding_layout_info.json
 .caches/
 .cache/
 kotlin/
+.kotlin/
 
 # Graphify
 graphify-out/
+graph.json
 
 # Brand assets (keep in repo)
 !brand/
@@ -64,9 +72,9 @@ firestore/
 .agents/
 .superpowers/
 
-# Gradle wrapper (generated)
-gradlew
-gradlew.bat
+# Gradle wrapper (comentado: se recomienda mantener gradlew en el repo)
+# gradlew
+# gradlew.bat
 
 # Temporary
 *.tmp
