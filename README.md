@@ -1,4 +1,3 @@
-[pasture_readme.md](https://github.com/user-attachments/files/36592830/pasture_readme.md)
 <div align="center">
 
   <picture>
