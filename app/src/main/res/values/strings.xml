@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Gestor Ganado</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Calendario</string>
+    <string name="calendar_overdue">Atrasados</string>
+    <string name="calendar_today">Hoy</string>
+    <string name="calendar_upcoming">Próximos</string>
+    <string name="calendar_empty_title">Sin eventos programados</string>
+    <string name="calendar_empty_subtitle">Los eventos de reproducción y manejo aparecerán aquí</string>
+
+    <!-- Today -->
+    <string name="today_title">Hoy</string>
+    <string name="today_overdue">Atrasados</string>
+    <string name="today_today">Hoy</string>
+    <string name="today_empty_title">Sin tareas para hoy</string>
+    <string name="today_empty_subtitle">Disfruta del día, no hay eventos pendientes</string>
+
+    <!-- Actions -->
+    <string name="action_complete">Completar</string>
+    <string name="action_completed">Completado</string>
+
+    <!-- Alarm Notifications -->
+    <string name="alarm_channel_name">Alertas de Reproducción</string>
+    <string name="alarm_channel_description">Notificaciones para eventos de reproducción y manejo</string>
+    <string name="alarm_notification_title">Evento: %s</string>
+    <string name="alarm_notification_content">Animal %s requiere atención</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Alimentación</string>
+    <string name="feed_tab_ingredients">Ingredientes</string>
+    <string name="feed_tab_recipes">Recetas</string>
+    <string name="feed_tab_milking">Ordeño</string>
+    <string name="ingredient_name">Nombre</string>
+    <string name="ingredient_unit">Unidad (kg, L, etc.)</string>
+    <string name="ingredient_unit_cost">Costo por unidad</string>
+    <string name="ingredient_current_stock">Stock actual</string>
+    <string name="ingredient_add_stock">Agregar stock</string>
+    <string name="ingredient_stock_delta">Cantidad (negativo para salida)</string>
+    <string name="ingredient_stock_reason">Motivo (compra, consumo, merma)</string>
+    <string name="recipe_name">Nombre de la receta</string>
+    <string name="recipe_add_item">Agregar ingrediente</string>
+    <string name="recipe_item_quantity">Cantidad</string>
+    <string name="recipe_total_cost">Costo total: $%.2f</string>
+    <string name="milk_log_animal">Animal</string>
+    <string name="milk_log_lot">Lote</string>
+    <string name="milk_log_date">Fecha</string>
+    <string name="milk_log_shift">Turno</string>
+    <string name="milk_log_liters">Litros</string>
+    <string name="milk_log_warning_withdrawal">⚠ Animal con medicación activa - período de retiro</string>
+    <string name="action_add">Agregar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="empty_ingredients">Sin ingredientes registrados</string>
+    <string name="empty_recipes">Sin recetas creadas</string>
+    <string name="empty_milk_logs">Sin registros de ordeño</string>
+
+    <!-- Settings & Sync -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_sync_title">Sincronización</string>
+    <string name="settings_sync_description">Configurar sincronización automática</string>
+    <string name="settings_sync_interval">Intervalo de sincronización (minutos)</string>
+    <string name="settings_sync_wifi_only">Solo Wi-Fi</string>
+    <string name="settings_sync_wifi_only_summary">Sincronizar solo en redes Wi-Fi para ahorrar datos</string>
+    <string name="settings_manual_sync">Sincronizar ahora</string>
+    <string name="settings_last_sync">Última sincronización: %s</string>
+    <string name="settings_never_synced">Nunca sincronizado</string>
+    <string name="settings_syncing">Sincronizando…</string>
+    <string name="settings_sync_success">Sincronización exitosa</string>
+    <string name="settings_sync_failed">Error en sincronización</string>
+    <string name="settings_data_title">Datos</string>
+    <string name="settings_data_description">Gestionar datos locales</string>
+    <string name="settings_export_data">Exportar datos</string>
+    <string name="settings_import_data">Importar datos</string>
+    <string name="settings_clear_data">Limpiar todos los datos</string>
+    <string name="settings_clear_data_confirm">¿Eliminar TODOS los datos locales? Esta acción no se puede deshacer.</string>
+    <string name="settings_about_title">Acerca de</string>
+    <string name="settings_about_version">Versión %s</string>
+    <string name="settings_about_build">Build %s</string>
+</resources>

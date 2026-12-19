@@ -1,0 +1,86 @@
+/* Pasture Brand Colors — CSS Custom Properties */
+/* Friendly & Approachable: Terracotta, Mustard, Soft Blue, Cream */
+
+:root {
+  /* Core Brand Colors */
+  --pasture-terracotta: #C96A4A;      /* Primary - warm earth */
+  --pasture-terracotta-dark: #B55A3D; /* Primary dark - pressed states */
+  --pasture-terracotta-light: #E89B7A; /* Primary light - hover, muzzle */
+
+  --pasture-mustard: #D4A843;         /* Accent - ear tag, highlights, CTAs */
+  --pasture-mustard-dark: #B88F36;    /* Accent dark */
+  --pasture-mustard-light: #E8C47A;   /* Accent light */
+
+  --pasture-sky: #6BA3D6;             /* Secondary - sky, links, calm actions */
+  --pasture-sky-dark: #548BC4;        /* Secondary dark */
+  --pasture-sky-light: #9BC4E8;       /* Secondary light */
+
+  --pasture-cream: #FDF6E3;           /* Background - warm paper */
+  --pasture-cream-dark: #F0E8D0;      /* Background elevated */
+
+  --pasture-charcoal: #2D2D2D;        /* Text primary - softer than black */
+  --pasture-charcoal-light: #5A5A5A;  /* Text secondary */
+  --pasture-charcoal-lighter: #8A8A8A; /* Text muted */
+
+  /* Semantic mappings */
+  --color-primary: var(--pasture-terracotta);
+  --color-primary-hover: var(--pasture-terracotta-dark);
+  --color-primary-light: var(--pasture-terracotta-light);
+
+  --color-accent: var(--pasture-mustard);
+  --color-accent-hover: var(--pasture-mustard-dark);
+  --color-accent-light: var(--pasture-mustard-light);
+
+  --color-secondary: var(--pasture-sky);
+  --color-secondary-hover: var(--pasture-sky-dark);
+  --color-secondary-light: var(--pasture-sky-light);
+
+  --color-bg: var(--pasture-cream);
+  --color-bg-elevated: var(--pasture-cream-dark);
+  --color-bg-inverse: var(--pasture-charcoal);
+
+  --color-text: var(--pasture-charcoal);
+  --color-text-secondary: var(--pasture-charcoal-light);
+  --color-text-muted: var(--pasture-charcoal-lighter);
+  --color-text-inverse: var(--pasture-cream);
+
+  --color-border: var(--pasture-terracotta-light);
+  --color-border-focus: var(--pasture-mustard);
+
+  /* Status colors (harmonized) */
+  --color-success: #7DB87D;           /* Gentle green */
+  --color-warning: var(--pasture-mustard);
+  --color-error: #D67A6B;             /* Terracotta-red, not harsh */
+  --color-info: var(--pasture-sky);
+}
+
+/* Dark mode — keeps warmth, not harsh contrast */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pasture-cream: #1E1C18;              /* Dark warm bg */
+    --pasture-cream-dark: #28251F;         /* Elevated dark */
+    --pasture-charcoal: #F5F0E8;           /* Light warm text */
+    --pasture-charcoal-light: #C8C0B0;     /* Secondary text */
+    --pasture-charcoal-lighter: #9A9282;   /* Muted text */
+
+    --color-bg: var(--pasture-cream);
+    --color-bg-elevated: var(--pasture-cream-dark);
+    --color-bg-inverse: var(--pasture-charcoal);
+
+    --color-text: var(--pasture-charcoal);
+    --color-text-secondary: var(--pasture-charcoal-light);
+    --color-text-muted: var(--pasture-charcoal-lighter);
+    --color-text-inverse: var(--pasture-cream);
+
+    --color-border: #4A3D32;
+    --color-border-focus: var(--pasture-mustard-light);
+  }
+}
+
+/* Utility classes */
+.bg-brand { background-color: var(--color-bg); }
+.bg-elevated { background-color: var(--color-bg-elevated); }
+.text-brand { color: var(--color-text); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.border-brand { border-color: var(--color-border); }

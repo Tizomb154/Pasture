@@ -1,0 +1,74 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!*/src/main/**/build.gradle.kts
+!*/src/main/**/build.gradle
+!*/src/test/**/build.gradle.kts
+!*/src/test/**/build.gradle
+
+# Local configuration
+local.properties
+# *.properties (allow gradle.properties)
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.so
+*.jar
+*.class
+*.dex
+*.o
+*.obj
+*.orig
+*.pyc
+
+# Generated
+*.generated.java
+*.generated.kt
+apt_generated/
+buildConfig/
+databinding_layout_info.json
+
+# Caches
+.caches/
+.cache/
+kotlin/
+
+# Graphify
+graphify-out/
+
+# Brand assets (keep in repo)
+!brand/
+
+# Project docs/specs (generated or local)
+ARCHITECTURE.md
+PACKAGE_TREE.md
+PROGRESS.md
+PROJECT_SPEC.md
+docs/
+firestore/
+.agents/
+.superpowers/
+
+# Gradle wrapper (generated)
+gradlew
+gradlew.bat
+
+# Temporary
+*.tmp
+*.temp
+*.log

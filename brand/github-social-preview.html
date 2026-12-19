@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pasture — GitHub Social Preview (1280×640)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+    :root {
+      --terracotta: #C96A4A;
+      --terracotta-dark: #B55A3D;
+      --mustard: #D4A843;
+      --sky: #6BA3D6;
+      --cream: #FDF6E3;
+      --charcoal: #2D2D2D;
+    }
+
+    body {
+      width: 1280px;
+      height: 640px;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: linear-gradient(135deg, #FDF6E3 0%, #F5ECD8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle pasture texture */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(107, 163, 214, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(212, 168, 67, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Grass blades at bottom */
+    .grass {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to top, #7DB87D 0%, #95D495 50%, transparent 100%);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 80'%3E%3Cpath d='M0 80 L0 40 Q50 20 100 40 Q150 60 200 40 Q250 20 300 40 Q350 60 400 40 Q450 20 500 40 Q550 60 600 40 Q650 20 700 40 Q750 60 800 40 Q850 20 900 40 Q950 60 1000 40 Q1050 20 1100 40 Q1150 60 1200 40 Q1250 20 1280 40 L1280 80 Z' fill='white'/%3E%3C/svg%3E");
+      mask-size: cover;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 80px;
+    }
+
+    .icon-wrap {
+      margin-bottom: 32px;
+      filter: drop-shadow(0 8px 24px rgba(201, 106, 74, 0.25));
+    }
+
+    .icon-wrap svg {
+      width: 140px;
+      height: 140px;
+    }
+
+    h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.1;
+      color: var(--charcoal);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .description {
+      font-size: 19px;
+      color: var(--charcoal-light);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.5;
+    }
+
+    .badges {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .badge-android {
+      background: var(--terracotta);
+      color: white;
+    }
+
+    .badge-compose {
+      background: var(--sky);
+      color: white;
+    }
+
+    .badge-kotlin {
+      background: var(--mustard);
+      color: var(--charcoal);
+    }
+
+    .badge-open {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(135deg, #1E1C18 0%, #28251F 100%);
+      }
+      h1 { color: #F5F0E8; }
+      .tagline { color: var(--terracotta-light); }
+      .description { color: #C8C0B0; }
+      .badge-open { background: #F5F0E8; color: #1E1C18; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grass"></div>
+  <div class="content">
+    <div class="icon-wrap">
+      <!-- Posture icon (Icon-posture-small.svg model) inline for self-contained file -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+        <path d="M 28 52 C 16 48, 12 30, 22 20 C 28 14, 36 18, 32 26 C 28 34, 34 40, 44 42 Z" fill="#F4C542" stroke="#C48E1D" stroke-width="4" stroke-linejoin="round" />
+        <path d="M 74 34 C 92 22, 114 26, 116 38 C 117 48, 98 54, 80 46 Z" fill="#C9593B" stroke="#7E3220" stroke-width="4" stroke-linejoin="round" />
+        <path d="M 80 39 C 93 31, 106 34, 106 40 C 106 45, 92 48, 82 43 Z" fill="#E98E76" />
+        <g>
+          <path d="M 103 42 C 107 42, 109 47, 106 52" fill="none" stroke="#B58958" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M 96 52 L 106 49 L 116 58 L 116 74 C 116 77, 113 80, 110 80 L 96 80 C 93 80, 90 77, 90 74 L 90 58 Z" fill="#F4C542" stroke="#C48E1D" stroke-width="3.5" stroke-linejoin="round" />
+          <circle cx="103" cy="52" r="2.2" fill="#7E3220" />
+        </g>
+        <path d="M 54 24 C 30 24, 18 46, 20 68 C 22 92, 46 112, 54 118 C 62 112, 88 92, 90 68 C 92 44, 78 24, 54 24 Z" fill="#C9593B" stroke="#7E3220" stroke-width="4" stroke-linejoin="round" />
+        <circle cx="42" cy="58" r="10.5" fill="#1F1F1F" />
+        <circle cx="45" cy="54" r="3.2" fill="#FFFFFF" />
+        <ellipse cx="72" cy="73" rx="22" ry="17" fill="#F29E82" stroke="#C9735B" stroke-width="3" />
+        <circle cx="64" cy="69" r="2.5" fill="#7E3220" />
+        <circle cx="80" cy="69" r="2.5" fill="#7E3220" />
+        <circle cx="72" cy="84" r="13" fill="none" stroke="#F4C542" stroke-width="5.5" />
+        <circle cx="72" cy="84" r="13" fill="none" stroke="#C48E1D" stroke-width="1.5" />
+      </svg>
+    </div>
+    <h1>Pasture</h1>
+    <div class="tagline">Friendly cattle management for modern ranchers</div>
+    <p class="description">Track your herd, schedule tasks, manage feed recipes, and stay on top of every animal — all from your phone.</p>
+    <div class="badges">
+      <span class="badge badge-android">Android</span>
+      <span class="badge badge-compose">Jetpack Compose</span>
+      <span class="badge badge-kotlin">Kotlin</span>
+      <span class="badge badge-open">Open Source</span>
+    </div>
+  </div>
+</body>
+</html>

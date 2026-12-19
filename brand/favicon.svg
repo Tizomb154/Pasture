@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Favicon based on icon-pasture-small.svg model - simplified cattle silhouette, single-color terracotta -->
+  <!-- Body -->
+  <path d="M 6 18 C 4 17 3 14 5 11 C 7 9 9 9 10 11 C 10 12 10 14 11 15 C 12 16 11 18 10 19 Z" fill="#C96A4A"/>
+  <!-- Hindquarters -->
+  <path d="M 18 15 C 21 12 24 13 24 16 C 24 18 22 20 20 19 C 19 18 18 17 18 15 Z" fill="#C96A4A"/>
+  <!-- Head/neck -->
+  <path d="M 8 13 C 7 11 6 9 8 7 C 10 5 12 6 11 8 C 10 10 9 12 8 13 Z" fill="#C96A4A"/>
+  <!-- Ear tag (signature) -->
+  <rect x="18" y="6" width="5" height="3" rx="1" fill="#D4A843" transform="rotate(10 20.5 7.5)"/>
+</svg>

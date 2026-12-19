@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "406359589946",
+    "project_id": "granja-fbe64",
+    "storage_bucket": "granja-fbe64.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406359589946:android:7ff84780aa5a275b4d6103",
+        "android_client_info": {
+          "package_name": "com.farm.cattlemanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd13cHWmtQKvZxVRFDNsJ4baschz_kjLw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
