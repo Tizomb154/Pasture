@@ -63,21 +63,6 @@
 
 ---
 
-## 🎨 Design System
-
-Pasture uses a custom **friendly & approachable** design system with full **Light** and **Dark Mode** support:
-
-| Role | Color | Hex | Usage |
-| :--- | :---: | :---: | :--- |
-| **Primary** | ![Terracotta](https://img.shields.io/badge/-%20-C96A4A?style=flat-square) | `#C96A4A` | Buttons, FAB, primary actions |
-| **Accent** | ![Mustard](https://img.shields.io/badge/-%20-D4A843?style=flat-square) | `#D4A843` | Ear tags, highlights, warnings |
-| **Secondary** | ![Sky](https://img.shields.io/badge/-%20-6BA3D6?style=flat-square) | `#6BA3D6` | Calendar, info actions |
-| **Background** | ![Cream](https://img.shields.io/badge/-%20-FDF6E3?style=flat-square) | `#FDF6E3` | Light background (Dark: `#1E1C18`) |
-
-> 📖 See [`brand/BRAND_GUIDE.md`](brand/BRAND_GUIDE.md) for typography (**Quicksand** + **DM Sans**), icon specs, and Android Compose integration details.
-
----
-
 ## 🛠 Tech Stack & Architecture
 
 Built following **MVVM + Clean Architecture** and Material 3 design principles:
