@@ -1,7 +1,7 @@
 <div align="center">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/hero-banner-dark.jpeg">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/hero-banner.jpeg">
     <img alt="Pasture — Friendly cattle management for modern ranchers" src="brand/hero-banner.jpeg" width="100%">
   </picture>
 
