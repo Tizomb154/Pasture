@@ -31,8 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,7 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.R
 import com.farm.cattlemanager.core.database.entity.IngredientEntity
 import com.farm.cattlemanager.core.database.entity.MilkLogEntity
@@ -60,7 +58,7 @@ import com.farm.cattlemanager.feature.feed.FeedRepository
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FeedScreen(
-    viewModel: FeedViewModel = viewModel(),
+    viewModel: FeedViewModel = koinViewModel(),
     onNavigateToCalendar: () -> Unit = {},
 ) {
     var selectedTab by remember { mutableStateOf(FeedTab.INGREDIENTS) }
@@ -68,27 +66,7 @@ fun FeedScreen(
     val milkState by viewModel.milkLogState.collectAsStateWithLifecycle()
 
     FarmTheme {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
-        ) {
-            TopAppBar(
-                title = { Text(stringResource(R.string.feed_title)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-                actions = {
-                    IconButton(onClick = onNavigateToCalendar) {
-                        Icon(
-                            imageVector = Icons.Filled.Menu,
-                            contentDescription = stringResource(R.string.calendar_title),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            )
-
-            // Tab row
+        // Tab row
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -143,7 +121,6 @@ fun FeedScreen(
                     },
                 )
             }
-        }
     }
 }
 

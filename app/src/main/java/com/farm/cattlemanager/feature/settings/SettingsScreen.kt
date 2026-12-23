@@ -30,6 +30,8 @@ import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -41,7 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.R
 import com.farm.cattlemanager.core.ui.FarmTheme
 import com.farm.cattlemanager.core.ui.UiTokens
@@ -49,7 +51,7 @@ import com.farm.cattlemanager.core.ui.UiTokens
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    viewModel: SettingsViewModel = viewModel(),
+    viewModel: SettingsViewModel = koinViewModel(),
     onNavigateBack: () -> Unit = {},
 ) {
     val state: SettingsState by viewModel.settingsState.collectAsStateWithLifecycle(SettingsState())
@@ -174,6 +176,34 @@ fun SettingsScreen(
                                             text = statusText,
                                             fontSize = UiTokens.FontSizeSM,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Language Section
+                item {
+                    SettingsSection(
+                        title = stringResource(R.string.settings_language_title),
+                        subtitle = stringResource(R.string.settings_language_description),
+                    ) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            elevation = CardDefaults.cardElevation(defaultElevation = UiTokens.ElevationLevel1),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(UiTokens.SpacingMD),
+                                verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
+                            ) {
+                                SettingsRow(
+                                    title = stringResource(R.string.settings_language_title),
+                                    action = {
+                                        LanguageSelector(
+                                            currentLocale = state.appLocale,
+                                            onChange = { viewModel.updateAppLocale(it) }
                                         )
                                     }
                                 )
@@ -368,6 +398,57 @@ private fun SyncIntervalSelector(
                 ),
             ) {
                 Text("$interval min", fontSize = UiTokens.FontSizeSM)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguageSelector(
+    currentLocale: String?,
+    onChange: (String?) -> Unit,
+) {
+    val locales = listOf(
+        null to stringResource(R.string.language_system_default),
+        "es" to stringResource(R.string.language_spanish),
+        "en" to stringResource(R.string.language_english),
+    )
+    androidx.compose.foundation.layout.Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(UiTokens.SpacingXS),
+    ) {
+        locales.forEach { (localeCode, localeName) ->
+            val selected = currentLocale == localeCode
+            androidx.compose.material3.TextButton(
+                onClick = { if (!selected) onChange(localeCode) },
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(UiTokens.SpacingXS),
+                enabled = !selected,
+                colors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                    containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                ),
+            ) {
+                androidx.compose.foundation.layout.Row(
+                    horizontalArrangement = Arrangement.spacedBy(UiTokens.SpacingXS),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (localeCode != null) {
+                        Icon(
+                            imageVector = Icons.Filled.Public,
+                            contentDescription = null,
+                            tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Filled.Language,
+                            contentDescription = null,
+                            tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(localeName, fontSize = UiTokens.FontSizeSM)
+                }
             }
         }
     }

@@ -25,8 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -39,7 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.R
 import com.farm.cattlemanager.core.database.entity.EventEntity
 import com.farm.cattlemanager.core.database.entity.EventType
@@ -49,65 +47,53 @@ import com.farm.cattlemanager.core.ui.UiTokens
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalendarScreen(
-    viewModel: CalendarViewModel = viewModel(),
+    viewModel: CalendarViewModel = koinViewModel(),
     onEventClick: (EventEntity) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     FarmTheme {
-        Column(
+        LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(UiTokens.SpacingMD),
             verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
         ) {
-            TopAppBar(
-                title = { Text(stringResource(R.string.calendar_title)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-            )
-
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(UiTokens.SpacingMD),
-                verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
-            ) {
-                if (state.overdueEvents.isNotEmpty()) {
-                    item {
-                        SectionHeader(title = stringResource(R.string.calendar_overdue), color = MaterialTheme.colorScheme.error)
-                    }
-                    items(state.overdueEvents) { event ->
-                        EventCard(event = event, onClick = { onEventClick(event) }, isOverdue = true)
-                    }
-                    item { Divider() }
+            if (state.overdueEvents.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.calendar_overdue), color = MaterialTheme.colorScheme.error)
                 }
-
-                if (state.todayEvents.isNotEmpty()) {
-                    item {
-                        SectionHeader(title = stringResource(R.string.calendar_today), color = MaterialTheme.colorScheme.primary)
-                    }
-                    items(state.todayEvents) { event ->
-                        EventCard(event = event, onClick = { onEventClick(event) })
-                    }
-                    item { Divider() }
+                items(state.overdueEvents) { event ->
+                    EventCard(event = event, onClick = { onEventClick(event) }, isOverdue = true)
                 }
+                item { Divider() }
+            }
 
-                if (state.upcomingEvents.isNotEmpty()) {
-                    item {
-                        SectionHeader(title = stringResource(R.string.calendar_upcoming), color = MaterialTheme.colorScheme.secondary)
-                    }
-                    items(state.upcomingEvents) { event ->
-                        EventCard(event = event, onClick = { onEventClick(event) })
-                    }
+            if (state.todayEvents.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.calendar_today), color = MaterialTheme.colorScheme.primary)
                 }
+                items(state.todayEvents) { event ->
+                    EventCard(event = event, onClick = { onEventClick(event) })
+                }
+                item { Divider() }
+            }
 
-                if (state.overdueEvents.isEmpty() && state.todayEvents.isEmpty() && state.upcomingEvents.isEmpty()) {
-                    item {
-                        EmptyState(
-                            icon = Icons.Filled.EventAvailable,
-                            title = stringResource(R.string.calendar_empty_title),
-                            subtitle = stringResource(R.string.calendar_empty_subtitle),
-                        )
-                    }
+            if (state.upcomingEvents.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.calendar_upcoming), color = MaterialTheme.colorScheme.secondary)
+                }
+                items(state.upcomingEvents) { event ->
+                    EventCard(event = event, onClick = { onEventClick(event) })
+                }
+            }
+
+            if (state.overdueEvents.isEmpty() && state.todayEvents.isEmpty() && state.upcomingEvents.isEmpty()) {
+                item {
+                    EmptyState(
+                        icon = Icons.Filled.EventAvailable,
+                        title = stringResource(R.string.calendar_empty_title),
+                        subtitle = stringResource(R.string.calendar_empty_subtitle),
+                    )
                 }
             }
         }

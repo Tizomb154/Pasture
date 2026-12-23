@@ -22,6 +22,7 @@ private val SYNC_WIFI_ONLY_KEY = booleanPreferencesKey("sync_wifi_only")
 private val LAST_SYNC_TIMESTAMP_KEY = longPreferencesKey("last_sync_timestamp")
 private val SYNC_STATUS_KEY = stringPreferencesKey("sync_status")
 private val FARM_ID_KEY = stringPreferencesKey("farm_id")
+private val LOCALE_KEY = stringPreferencesKey("app_locale")
 
 // Property delegate extension for DataStore
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "farm_preferences")
@@ -55,6 +56,10 @@ class PreferencesManager(private val dataStore: DataStore<Preferences>) {
         .map { preferences -> preferences[FARM_ID_KEY] }
         .distinctUntilChanged()
 
+    val appLocale: Flow<String?> = dataStore.data
+        .map { preferences -> preferences[LOCALE_KEY] }
+        .distinctUntilChanged()
+
     suspend fun setSyncIntervalMinutes(minutes: Int) {
         dataStore.edit { it[SYNC_INTERVAL_KEY] = minutes }
     }
@@ -73,6 +78,16 @@ class PreferencesManager(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setFarmId(farmId: String) {
         dataStore.edit { it[FARM_ID_KEY] = farmId }
+    }
+
+    suspend fun setAppLocale(locale: String?) {
+        dataStore.edit { preferences ->
+            if (locale == null || locale.isBlank()) {
+                preferences.remove(LOCALE_KEY)
+            } else {
+                preferences[LOCALE_KEY] = locale
+            }
+        }
     }
 
     // Blocking function for Worker context

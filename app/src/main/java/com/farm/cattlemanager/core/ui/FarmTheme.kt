@@ -1,5 +1,6 @@
 package com.farm.cattlemanager.core.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -34,10 +35,12 @@ private val PastureLightColors = lightColorScheme(
     onTertiary = Color(0xFF2D2D2D),
     tertiaryContainer = Color(0xFFE8C47A), // Mustard Light
     onTertiaryContainer = Color(0xFF2D2D2D),
-    background = Color(0xFFFDF6E3),     // Cream
-    onBackground = Color(0xFF2D2D2D),   // Charcoal
-    surface = Color(0xFFF0E8D0),        // Cream Dark
-    onSurface = Color(0xFF2D2D2D),
+    surface = Color(0xFFFDF6E3),        // Cream
+    onSurface = Color(0xFF2D2D2D),      // Charcoal
+    surfaceContainerLow = Color(0xFFF0E8D0),  // Cream Dark
+    surfaceContainer = Color(0xFFE8DCC8),
+    surfaceContainerHigh = Color(0xFFDCC8B0),
+    surfaceContainerHighest = Color(0xFFD0BCA0),
     surfaceVariant = Color(0xFFE8DCC8),
     onSurfaceVariant = Color(0xFF5A5A5A),
     outline = Color(0xFFC96A4A),
@@ -46,6 +49,9 @@ private val PastureLightColors = lightColorScheme(
     onError = Color.White,
     errorContainer = Color(0xFFFCE4EC),
     onErrorContainer = Color(0xFF2D2D2D),
+    inverseSurface = Color(0xFF2D2D2D),
+    inverseOnSurface = Color(0xFFFDF6E3),
+    inversePrimary = Color(0xFFE89B7A),
 )
 
 private val PastureDarkColors = darkColorScheme(
@@ -61,10 +67,12 @@ private val PastureDarkColors = darkColorScheme(
     onTertiary = Color(0xFF2D2D2D),
     tertiaryContainer = Color(0xFFD4A843),
     onTertiaryContainer = Color(0xFFF5F0E8),
-    background = Color(0xFF1E1C18),     // Dark Warm
-    onBackground = Color(0xFFF5F0E8),   // Warm White
-    surface = Color(0xFF28251F),        // Darker Warm
-    onSurface = Color(0xFFF5F0E8),
+    surface = Color(0xFF1E1C18),        // Dark Warm
+    onSurface = Color(0xFFF5F0E8),      // Warm White
+    surfaceContainerLow = Color(0xFF28251F),  // Darker Warm
+    surfaceContainer = Color(0xFF3D3830),
+    surfaceContainerHigh = Color(0xFF4A453B),
+    surfaceContainerHighest = Color(0xFF575146),
     surfaceVariant = Color(0xFF3D3830),
     onSurfaceVariant = Color(0xFFC8C0B0),
     outline = Color(0xFFE89B7A),
@@ -73,16 +81,21 @@ private val PastureDarkColors = darkColorScheme(
     onError = Color(0xFF2D2D2D),
     errorContainer = Color(0xFF5D2B2B),
     onErrorContainer = Color(0xFFF5F0E8),
+    inverseSurface = Color(0xFFF5F0E8),
+    inverseOnSurface = Color(0xFF2D2D2D),
+    inversePrimary = Color(0xFFC96A4A),
 )
 
 @Composable
 fun FarmTheme(
-    darkTheme: Boolean = false,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) PastureDarkColors else PastureLightColors
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = FarmTypography,
+        shapes = FarmShapes,
         content = content,
     )
 }

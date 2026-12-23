@@ -26,6 +26,7 @@ data class SettingsState(
     val syncError: String? = null,
     val appVersion: String = "0.1.0",
     val buildNumber: String = "1",
+    val appLocale: String? = null,
 )
 
 class SettingsViewModel(
@@ -38,6 +39,7 @@ class SettingsViewModel(
     private val _syncStatus = MutableStateFlow("idle")
     private val _isSyncing = MutableStateFlow(false)
     private val _syncError = MutableStateFlow<String?>(null)
+    private val _appLocale = MutableStateFlow<String?>(null)
 
     private val syncIntervalFlow: Flow<Int> = _syncInterval
     private val syncWifiOnlyFlow: Flow<Boolean> = _syncWifiOnly
@@ -45,8 +47,9 @@ class SettingsViewModel(
     private val syncStatusFlow: Flow<String> = _syncStatus
     private val isSyncingFlow: Flow<Boolean> = _isSyncing
     private val syncErrorFlow: Flow<String?> = _syncError
+    private val appLocaleFlow: Flow<String?> = _appLocale
 
-    // Combine first 5 flows, then combine with the 6th
+    // Combine first 5 flows, then combine with the 6th, then with 7th
     private val combined5 = combine(
         syncIntervalFlow,
         syncWifiOnlyFlow,
@@ -54,21 +57,28 @@ class SettingsViewModel(
         syncStatusFlow,
         isSyncingFlow
     ) { interval, wifiOnly, lastSync, status, isSyncing ->
-        // Create a temporary tuple
         SettingsTuple5(interval, wifiOnly, lastSync, status, isSyncing)
     }
 
-    val settingsState = combine(
+    private val combined6 = combine(
         combined5,
         syncErrorFlow
     ) { tuple5, error ->
+        SettingsTuple6(tuple5, error)
+    }
+
+    val settingsState = combine(
+        combined6,
+        appLocaleFlow
+    ) { tuple6, locale ->
         SettingsState(
-            syncIntervalMinutes = tuple5.interval,
-            syncWifiOnly = tuple5.wifiOnly,
-            lastSyncTimestamp = tuple5.lastSync,
-            syncStatus = tuple5.status,
-            isSyncing = tuple5.isSyncing,
-            syncError = error,
+            syncIntervalMinutes = tuple6.tuple5.interval,
+            syncWifiOnly = tuple6.tuple5.wifiOnly,
+            lastSyncTimestamp = tuple6.tuple5.lastSync,
+            syncStatus = tuple6.tuple5.status,
+            isSyncing = tuple6.tuple5.isSyncing,
+            syncError = tuple6.error,
+            appLocale = locale,
         )
     }.stateIn(
         viewModelScope,
@@ -82,6 +92,11 @@ class SettingsViewModel(
         val lastSync: Long,
         val status: String,
         val isSyncing: Boolean,
+    )
+
+    private data class SettingsTuple6(
+        val tuple5: SettingsTuple5,
+        val error: String?,
     )
 
     init {
@@ -101,6 +116,9 @@ class SettingsViewModel(
         viewModelScope.launch {
             preferencesManager.syncStatus.collect { _syncStatus.value = it }
         }
+        viewModelScope.launch {
+            preferencesManager.appLocale.collect { _appLocale.value = it }
+        }
     }
 
     fun updateSyncInterval(minutes: Int) {
@@ -114,6 +132,12 @@ class SettingsViewModel(
         viewModelScope.launch {
             preferencesManager.setSyncWifiOnly(enabled)
             reschedulePeriodicSync()
+        }
+    }
+
+    fun updateAppLocale(locale: String?) {
+        viewModelScope.launch {
+            preferencesManager.setAppLocale(locale)
         }
     }
 

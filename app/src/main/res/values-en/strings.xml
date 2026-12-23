@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">Cattle Manager</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_overdue">Overdue</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_upcoming">Upcoming</string>
+    <string name="calendar_empty_title">No scheduled events</string>
+    <string name="calendar_empty_subtitle">Reproduction and handling events will appear here</string>
+
+    <!-- Today -->
+    <string name="today_title">Today</string>
+    <string name="today_overdue">Overdue</string>
+    <string name="today_today">Today</string>
+    <string name="today_empty_title">No tasks for today</string>
+    <string name="today_empty_subtitle">Enjoy the day, no pending events</string>
+
+    <!-- Actions -->
+    <string name="action_complete">Complete</string>
+    <string name="action_completed">Completed</string>
+
+    <!-- Alarm Notifications -->
+    <string name="alarm_channel_name">Reproduction Alerts</string>
+    <string name="alarm_channel_description">Notifications for reproduction and handling events</string>
+    <string name="alarm_notification_title">Event: %s</string>
+    <string name="alarm_notification_content">Animal %s requires attention</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Feed</string>
+    <string name="feed_tab_ingredients">Ingredients</string>
+    <string name="feed_tab_recipes">Recipes</string>
+    <string name="feed_tab_milking">Milking</string>
+    <string name="ingredient_name">Name</string>
+    <string name="ingredient_unit">Unit (kg, L, etc.)</string>
+    <string name="ingredient_unit_cost">Cost per unit</string>
+    <string name="ingredient_current_stock">Current stock</string>
+    <string name="ingredient_add_stock">Add stock</string>
+    <string name="ingredient_stock_delta">Amount (negative for output)</string>
+    <string name="ingredient_stock_reason">Reason (purchase, consumption, loss)</string>
+    <string name="recipe_name">Recipe name</string>
+    <string name="recipe_add_item">Add ingredient</string>
+    <string name="recipe_item_quantity">Quantity</string>
+    <string name="recipe_total_cost">Total cost: $%.2f</string>
+    <string name="milk_log_animal">Animal</string>
+    <string name="milk_log_lot">Lot</string>
+    <string name="milk_log_date">Date</string>
+    <string name="milk_log_shift">Shift</string>
+    <string name="milk_log_liters">Liters</string>
+    <string name="milk_log_warning_withdrawal">⚠ Animal with active medication - withdrawal period</string>
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="empty_ingredients">No ingredients registered</string>
+    <string name="empty_recipes">No recipes created</string>
+    <string name="empty_milk_logs">No milking records</string>
+
+    <!-- Settings & Sync -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sync_title">Sync</string>
+    <string name="settings_sync_description">Configure automatic sync</string>
+    <string name="settings_sync_interval">Sync interval (minutes)</string>
+    <string name="settings_sync_wifi_only">Wi-Fi only</string>
+    <string name="settings_sync_wifi_only_summary">Sync only on Wi-Fi networks to save data</string>
+    <string name="settings_manual_sync">Sync now</string>
+    <string name="settings_last_sync">Last sync: %s</string>
+    <string name="settings_never_synced">Never synced</string>
+    <string name="settings_syncing">Syncing…</string>
+    <string name="settings_sync_success">Sync successful</string>
+    <string name="settings_sync_failed">Sync failed</string>
+    <string name="settings_data_title">Data</string>
+    <string name="settings_data_description">Manage local data</string>
+    <string name="settings_export_data">Export data</string>
+    <string name="settings_import_data">Import data</string>
+    <string name="settings_clear_data">Clear all data</string>
+    <string name="settings_clear_data_confirm">Delete ALL local data? This action cannot be undone.</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_version">Version %s</string>
+    <string name="settings_about_build">Build %s</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_description">Choose your preferred language</string>
+    <string name="language_system_default">System default</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+</resources>
