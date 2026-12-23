@@ -1,6 +1,7 @@
 package com.farm.cattlemanager.core.preferences
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -23,9 +24,11 @@ private val LAST_SYNC_TIMESTAMP_KEY = longPreferencesKey("last_sync_timestamp")
 private val SYNC_STATUS_KEY = stringPreferencesKey("sync_status")
 private val FARM_ID_KEY = stringPreferencesKey("farm_id")
 private val LOCALE_KEY = stringPreferencesKey("app_locale")
+private const val LOCALE_KEY_STR = "app_locale"
+private const val PREFS_NAME = "farm_preferences"
 
 // Property delegate extension for DataStore
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "farm_preferences")
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = PREFS_NAME)
 
 val preferencesModule = module {
     single { PreferencesManager(get()) }
@@ -80,7 +83,7 @@ class PreferencesManager(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[FARM_ID_KEY] = farmId }
     }
 
-    suspend fun setAppLocale(locale: String?) {
+    suspend fun setAppLocale(context: Context, locale: String?) {
         dataStore.edit { preferences ->
             if (locale == null || locale.isBlank()) {
                 preferences.remove(LOCALE_KEY)
@@ -88,6 +91,15 @@ class PreferencesManager(private val dataStore: DataStore<Preferences>) {
                 preferences[LOCALE_KEY] = locale
             }
         }
+        // Also write to SharedPreferences for synchronous read in attachBaseContext
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val editor = prefs.edit()
+        if (locale == null || locale.isBlank()) {
+            editor.remove(LOCALE_KEY_STR)
+        } else {
+            editor.putString(LOCALE_KEY_STR, locale)
+        }
+        editor.apply()
     }
 
     // Blocking function for Worker context

@@ -13,6 +13,19 @@
 -keep class com.farm.cattlemanager.feature.settings.SettingsModule { *; }
 -keep class com.farm.cattlemanager.core.sync.SyncWorker { *; }
 
+# Keep ViewModel classes and constructors for Koin injection
+-keep class com.farm.cattlemanager.feature.**.*ViewModel { *; }
+-keepclassmembers class com.farm.cattlemanager.feature.**.*ViewModel {
+    <init>(...);
+}
+-keep class * extends androidx.lifecycle.ViewModel {
+    <init>(...);
+}
+
+# Keep Koin ViewModel factories and definitions
+-keep class org.koin.androidx.viewmodel.** { *; }
+-keep class org.koin.core.module.definition.** { *; }
+
 # Keep Firebase classes
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }

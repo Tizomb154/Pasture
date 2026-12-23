@@ -1,5 +1,6 @@
 package com.farm.cattlemanager.feature.settings
 
+import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.farm.cattlemanager.core.preferences.PreferencesManager
@@ -31,6 +32,7 @@ data class SettingsState(
 
 class SettingsViewModel(
     private val preferencesManager: PreferencesManager,
+    private val application: Application,
 ) : ViewModel() {
 
     private val _syncInterval = MutableStateFlow(15)
@@ -137,7 +139,7 @@ class SettingsViewModel(
 
     fun updateAppLocale(locale: String?) {
         viewModelScope.launch {
-            preferencesManager.setAppLocale(locale)
+            preferencesManager.setAppLocale(application, locale)
         }
     }
 
