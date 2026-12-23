@@ -78,4 +78,11 @@
     <string name="settings_about_title">Acerca de</string>
     <string name="settings_about_version">Versión %s</string>
     <string name="settings_about_build">Build %s</string>
+
+    <!-- Language -->
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_description">Elige tu idioma preferido</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
 </resources>

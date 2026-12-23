@@ -24,8 +24,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.R
 import com.farm.cattlemanager.core.database.entity.EventEntity
 import com.farm.cattlemanager.core.database.entity.EventType
@@ -47,55 +45,43 @@ import com.farm.cattlemanager.core.ui.UiTokens
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun TodayScreen(
-    viewModel: TodayViewModel = viewModel(),
+    viewModel: TodayViewModel = koinViewModel(),
     onEventClick: (EventEntity) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     FarmTheme {
-        Column(
+        LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(UiTokens.SpacingMD),
             verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
         ) {
-            TopAppBar(
-                title = { Text(stringResource(R.string.today_title)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-            )
-
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(UiTokens.SpacingMD),
-                verticalArrangement = Arrangement.spacedBy(UiTokens.SpacingMD),
-            ) {
-                if (state.overdueEvents.isNotEmpty()) {
-                    item {
-                        SectionHeader(title = stringResource(R.string.today_overdue), color = MaterialTheme.colorScheme.error)
-                    }
-                    items(state.overdueEvents, key = { it.id }) { event ->
-                        EventCard(event = event, onClick = { onEventClick(event) }, isOverdue = true)
-                    }
-                    item { Divider() }
+            if (state.overdueEvents.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.today_overdue), color = MaterialTheme.colorScheme.error)
                 }
-
-                if (state.todayEvents.isNotEmpty()) {
-                    item {
-                        SectionHeader(title = stringResource(R.string.today_today), color = MaterialTheme.colorScheme.primary)
-                    }
-                    items(state.todayEvents, key = { it.id }) { event ->
-                        EventCard(event = event, onClick = { onEventClick(event) })
-                    }
+                items(state.overdueEvents, key = { it.id }) { event ->
+                    EventCard(event = event, onClick = { onEventClick(event) }, isOverdue = true)
                 }
+                item { Divider() }
+            }
 
-                if (state.overdueEvents.isEmpty() && state.todayEvents.isEmpty()) {
-                    item {
-                        EmptyState(
-                            icon = Icons.Default.EventAvailable,
-                            title = stringResource(R.string.today_empty_title),
-                            subtitle = stringResource(R.string.today_empty_subtitle),
-                        )
-                    }
+            if (state.todayEvents.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.today_today), color = MaterialTheme.colorScheme.primary)
+                }
+                items(state.todayEvents, key = { it.id }) { event ->
+                    EventCard(event = event, onClick = { onEventClick(event) })
+                }
+            }
+
+            if (state.overdueEvents.isEmpty() && state.todayEvents.isEmpty()) {
+                item {
+                    EmptyState(
+                        icon = Icons.Default.EventAvailable,
+                        title = stringResource(R.string.today_empty_title),
+                        subtitle = stringResource(R.string.today_empty_subtitle),
+                    )
                 }
             }
         }

@@ -32,14 +32,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.core.database.entity.AnimalEntity
 import com.farm.cattlemanager.core.ui.UiTokens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HerdScreen(
-    viewModel: HerdViewModel = viewModel(),
+    viewModel: HerdViewModel = koinViewModel(),
     onAnimalClick: (String) -> Unit = {},
 ) {
     val results by viewModel.searchResults.collectAsStateWithLifecycle()

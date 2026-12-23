@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.farm.cattlemanager.core.database.entity.AnimalEntity
 import com.farm.cattlemanager.core.database.entity.EventEntity
 import com.farm.cattlemanager.core.database.entity.MilkLogEntity
@@ -43,7 +43,7 @@ import java.util.Locale
 fun AnimalDetailScreen(
     animalId: String,
     onBack: () -> Unit = {},
-    viewModel: AnimalDetailViewModel = viewModel(),
+    viewModel: AnimalDetailViewModel = koinViewModel(),
 ) {
     val state by viewModel.observeAnimal(animalId).collectAsStateWithLifecycle()
 
